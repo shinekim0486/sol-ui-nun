@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOL-UI-NUN (솔의눈) — Botanical-Tech Mental Clarity Drink</title>
+  <meta name="description" content="솔의눈 리브랜딩 - Botanical-Tech Mental Clarity Solution. Cryogenic pine essence in a sleek aluminum canister.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: { 950: '#03140A', 900: '#062112', 800: '#0A331D' },
+            neon: { pine: '#00FF94' },
+            icy: { cyan: '#A6F0FF' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-pine': '0 0 25px rgba(0, 255, 148, 0.4)',
+            'glow-cyan': '0 0 25px rgba(166, 240, 255, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #03140A;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(3, 20, 10, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 255, 148, 0.15);
+    }
+    .glass-card {
+      background: radial-gradient(120% 120% at 50% 0%, rgba(14, 68, 39, 0.4) 0%, rgba(3, 20, 10, 0.85) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 255, 148, 0.2);
+    }
+    .text-glow-pine {
+      text-shadow: 0 0 20px rgba(0, 255, 148, 0.6);
+    }
+    .text-glow-cyan {
+      text-shadow: 0 0 20px rgba(166, 240, 255, 0.6);
+    }
+    /* Hide scrollbar for clean aesthetic */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #03140A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0A331D;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00FF94;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-[#00FF94] selection:text-[#03140A]">
+
+  <!-- PRELOADER OVERLAY -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-[#03140A] flex flex-col items-center justify-center transition-opacity duration-700">
+    <div class="relative flex items-center justify-center mb-8">
+      <div class="w-24 h-24 rounded-full border-2 border-emerald-900 border-t-[#00FF94] animate-spin"></div>
+      <span class="absolute font-display font-black text-2xl tracking-widest text-[#00FF94]">SOL</span>
+    </div>
+    <div class="text-emerald-400/80 font-mono text-xs tracking-widest mb-2">INITIALIZING BOTANICAL-TECH ENGINE</div>
+    <div class="w-64 h-1.5 bg-emerald-950 rounded-full overflow-hidden border border-emerald-900">
+      <div id="loader-bar" class="h-full bg-[#00FF94] w-0 transition-all duration-150"></div>
+    </div>
+    <div id="loader-text" class="text-xs font-mono text-emerald-500 mt-2">0%</div>
+  </div>
+
+  <!-- FIXED GLASSMORPHIC NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass-nav px-6 py-4 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-[#00FF94]/10 border border-[#00FF94]/30 flex items-center justify-center group-hover:border-[#00FF94] transition-colors">
+          <svg class="w-5 h-5 text-[#00FF94]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+          </svg>
+        </div>
+        <span class="font-display font-black text-xl tracking-wider text-white">SOL<span class="text-[#00FF94]">-UI-NUN</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-emerald-200/70">
+        <a href="#origin" class="hover:text-[#00FF94] transition-colors">Origins</a>
+        <a href="#science" class="hover:text-[#00FF94] transition-colors">Science</a>
+        <a href="#terpenes" class="hover:text-[#00FF94] transition-colors">Terpenes</a>
+        <a href="#clarity" class="hover:text-[#00FF94] transition-colors">Mental Care</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Audio Soundscape Button -->
+        <button id="soundscape-btn" onclick="toggleSoundscape()" class="p-2.5 rounded-full bg-emerald-950/60 border border-emerald-800/60 text-emerald-400 hover:text-[#00FF94] hover:border-[#00FF94]/50 transition-all text-xs font-mono flex items-center gap-2">
+          <svg id="sound-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          </svg>
+          <span id="sound-text" class="hidden sm:inline">FOREST SOUND</span>
+        </button>
+
+        <button onclick="openModal()" class="px-5 py-2.5 rounded-full bg-[#00FF94] text-[#03140A] font-semibold text-sm hover:shadow-glow-pine transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+          Get Starter Pack
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- STICKY CANVAS SCROLLEYTELLER CONTAINER -->
+  <div id="scroll-container" class="relative w-full h-[500vh]">
+    <div class="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center">
+      
+      <!-- BACKGROUND GRADIENT BLEND VIGNETTE -->
+      <div class="absolute inset-0 z-10 pointer-events-none bg-[radial-gradient(ellipse_at_center,_transparent_40%,_#03140A_95%)]"></div>
+
+      <!-- MAIN CANVAS -->
+      <canvas id="hero-canvas" class="w-full h-full object-contain z-0"></canvas>
+
+      <!-- LIVE HUD DISPLAY METRICS -->
+      <div class="absolute top-24 left-6 z-20 hidden md:block">
+        <div class="glass-card px-4 py-3 rounded-xl border border-emerald-500/20 font-mono text-xs text-emerald-300 space-y-1">
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-emerald-500">CANVAS FRAME:</span>
+            <span id="hud-frame" class="text-[#00FF94] font-bold">001 / 250</span>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-emerald-500">CRYOTEMP:</span>
+            <span class="text-icy-cyan font-bold">-196.4 °C</span>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-emerald-500">TERPENE PURITY:</span>
+            <span class="text-[#00FF94] font-bold">99.8% ACTIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCROLL NARRATIVE overlay BEATS -->
+      <!-- BEAT 1: 0 - 15% -->
+      <div id="beat-1" class="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 transition-all duration-700 opacity-100 pointer-events-auto">
+        <span class="px-4 py-1.5 rounded-full bg-[#00FF94]/10 border border-[#00FF94]/30 text-[#00FF94] font-mono text-xs tracking-widest uppercase mb-6 shadow-glow-pine">
+          Botanical Care Solution
+        </span>
+        <h1 class="font-display font-black text-5xl md:text-7xl lg:text-8xl tracking-tight text-white max-w-5xl leading-none">
+          HEAD CLEARING <br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00FF94] via-emerald-300 to-[#A6F0FF]">FRESHNESS</span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-emerald-200/70 max-w-xl font-light">
+          Deep forest essence engineered with cryogenic extraction for instant mental clarity.
+        </p>
+        <div class="mt-12 flex items-center gap-2 text-emerald-400 font-mono text-xs tracking-widest animate-bounce">
+          <span>SCROLL TO UNPEEL ESSENCE</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+      </div>
+
+      <!-- BEAT 2: 15 - 40% -->
+      <div id="beat-2" class="absolute inset-0 z-20 flex items-center justify-start px-8 md:px-24 transition-all duration-700 opacity-0 pointer-events-none">
+        <div class="glass-card p-8 md:p-10 rounded-3xl max-w-lg border border-[#00FF94]/30">
+          <span class="text-xs font-mono text-[#00FF94] tracking-widest uppercase">01 / HARVEST ORIGIN</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-5xl text-white mt-2 mb-4">
+            Harvested for <span class="text-[#00FF94]">Clarity</span>
+          </h2>
+          <p class="text-emerald-200/80 leading-relaxed text-sm md:text-base mb-6">
+            Hand-selected Korean Pine Buds (Pinus densiflora) harvested at dawn during peak terpene concentration.
+          </p>
+          <div class="grid grid-cols-2 gap-4 pt-4 border-t border-emerald-900/60 font-mono text-xs">
+            <div>
+              <div class="text-emerald-500">ELEVATION</div>
+              <div class="text-white font-bold text-base mt-0.5">1,200m Peak</div>
+            </div>
+            <div>
+              <div class="text-emerald-500">HARVEST WINDOW</div>
+              <div class="text-[#00FF94] font-bold text-base mt-0.5">05:00 - 07:00 AM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 3: 40 - 65% -->
+      <div id="beat-3" class="absolute inset-0 z-20 flex items-center justify-end px-8 md:px-24 transition-all duration-700 opacity-0 pointer-events-none">
+        <div class="glass-card p-8 md:p-10 rounded-3xl max-w-lg border border-[#A6F0FF]/30">
+          <span class="text-xs font-mono text-[#A6F0FF] tracking-widest uppercase">02 / CRYOGENIC EXTRACT</span>
+          <h2 class="font-display font-extrabold text-3xl md:text-5xl text-white mt-2 mb-4">
+            Cryogenic <span class="text-[#A6F0FF]">Vortex</span>
+          </h2>
+          <p class="text-emerald-200/80 leading-relaxed text-sm md:text-base mb-6">
+            Flash-frozen at -196°C to lock volatile monoterpenes and phytoncides in zero-gravity micro-droplets.
+          </p>
+          <div class="space-y-3 font-mono text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-emerald-950/60 border border-emerald-800/40">
+              <span class="text-emerald-400">Alpha-Pinene Retained</span>
+              <span class="text-[#00FF94] font-bold">99.4%</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-emerald-950/60 border border-emerald-800/40">
+              <span class="text-emerald-400">Micro-Bubble Carbonation</span>
+              <span class="text-[#A6F0FF] font-bold">0.4mm Droplets</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 4: 65 - 85% -->
+      <div id="beat-4" class="absolute inset-0 z-20 flex items-center justify-center text-center px-6 transition-all duration-700 opacity-0 pointer-events-none">
+        <div class="glass-card p-10 md:p-14 rounded-3xl max-w-2xl border border-[#00FF94]/40">
+          <span class="text-xs font-mono text-[#00FF94] tracking-widest uppercase">03 / NEURAL REFRESH</span>
+          <h2 class="font-display font-extrabold text-4xl md:text-6xl text-white mt-2 mb-6">
+            Awaken Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00FF94] to-[#A6F0FF]">Mind</span>
+          </h2>
+          <p class="text-emerald-200/80 text-base md:text-lg max-w-lg mx-auto font-light mb-8">
+            Experience the immediate cooling wave that lifts brain fog and restores focus in seconds.
+          </p>
+          <div class="grid grid-cols-3 gap-4 text-center font-mono">
+            <div class="p-4 rounded-xl bg-emerald-950/80 border border-emerald-800/60">
+              <div class="text-2xl md:text-3xl font-bold text-[#00FF94]">3.2s</div>
+              <div class="text-[10px] text-emerald-400 mt-1">Onset Sensation</div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-950/80 border border-emerald-800/60">
+              <div class="text-2xl md:text-3xl font-bold text-[#A6F0FF]">0g</div>
+              <div class="text-[10px] text-emerald-400 mt-1">Added Sugar</div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-950/80 border border-emerald-800/60">
+              <div class="text-2xl md:text-3xl font-bold text-[#00FF94]">100%</div>
+              <div class="text-[10px] text-emerald-400 mt-1">Natural Terpenes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 5: 85 - 100% -->
+      <div id="beat-5" class="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 transition-all duration-700 opacity-0 pointer-events-none">
+        <h2 class="font-display font-black text-5xl md:text-7xl lg:text-8xl text-white tracking-tight">
+          DRINK THE <span class="text-[#00FF94] text-glow-pine">FOREST.</span>
+        </h2>
+        <p class="mt-6 text-lg md:text-xl text-emerald-200/80 max-w-md font-light">
+          The iconic pine bud canister reassembled and sealed for ultimate freshness.
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row items-center gap-4">
+          <button onclick="openModal()" class="px-8 py-4 rounded-full bg-[#00FF94] text-[#03140A] font-bold text-lg hover:shadow-glow-pine transition-all transform hover:scale-105 active:scale-95">
+            Order Starter Pack (6 Cans)
+          </button>
+          <a href="#terpenes" class="px-8 py-4 rounded-full glass-card text-emerald-300 font-semibold text-lg hover:text-[#00FF94] transition-all">
+            Explore Science
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TERPENE SCIENCE SECTION -->
+  <section id="terpenes" class="relative z-30 py-32 px-6 bg-[#03140A] border-t border-emerald-900/40">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <span class="text-xs font-mono text-[#00FF94] tracking-widest uppercase">BIO-CHEMICAL ANALYSIS</span>
+        <h2 class="font-display font-extrabold text-4xl md:text-6xl text-white mt-3 mb-6">
+          The Terpene Engine
+        </h2>
+        <p class="text-emerald-200/70 text-base md:text-lg">
+          Naturally occurring aromatic compounds in Korean pine needles clinically recognized for refreshing sensory cognition.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="glass-card p-8 rounded-3xl border border-emerald-500/20 hover:border-[#00FF94]/50 transition-all duration-300 hover:-translate-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-[#00FF94]/10 border border-[#00FF94]/30 flex items-center justify-center mb-6">
+            <span class="font-mono text-[#00FF94] font-bold">α</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white mb-2">Alpha-Pinene</h3>
+          <p class="text-emerald-300/70 text-sm leading-relaxed mb-6">
+            Imparts crisp pine forest aroma. Known to support mental alertness and natural breathing sensation.
+          </p>
+          <div class="pt-4 border-t border-emerald-900/60 font-mono text-xs flex justify-between text-emerald-400">
+            <span>CONCENTRATION</span>
+            <span class="text-[#00FF94] font-bold">640 mg/L</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card p-8 rounded-3xl border border-emerald-500/20 hover:border-[#A6F0FF]/50 transition-all duration-300 hover:-translate-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-[#A6F0FF]/10 border border-[#A6F0FF]/30 flex items-center justify-center mb-6">
+            <span class="font-mono text-[#A6F0FF] font-bold">β</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white mb-2">Bornyl Acetate</h3>
+          <p class="text-emerald-300/70 text-sm leading-relaxed mb-6">
+            Delivers the signature cooling sensory note that instantly clears throat and sensory pathways.
+          </p>
+          <div class="pt-4 border-t border-emerald-900/60 font-mono text-xs flex justify-between text-emerald-400">
+            <span>CONCENTRATION</span>
+            <span class="text-[#A6F0FF] font-bold">420 mg/L</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card p-8 rounded-3xl border border-emerald-500/20 hover:border-[#00FF94]/50 transition-all duration-300 hover:-translate-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-[#00FF94]/10 border border-[#00FF94]/30 flex items-center justify-center mb-6">
+            <span class="font-mono text-[#00FF94] font-bold">γ</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white mb-2">Terpinolene</h3>
+          <p class="text-emerald-300/70 text-sm leading-relaxed mb-6">
+            Synergizes with micro-carbonation for a clean, non-lingering botanical finish without artificial aftertaste.
+          </p>
+          <div class="pt-4 border-t border-emerald-900/60 font-mono text-xs flex justify-between text-emerald-400">
+            <span>CONCENTRATION</span>
+            <span class="text-[#00FF94] font-bold">310 mg/L</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT MODAL DRAWER -->
+  <div id="modal-overlay" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass-card max-w-lg w-full p-8 rounded-3xl border border-[#00FF94]/40 relative">
+      <button onclick="closeModal()" class="absolute top-6 right-6 text-emerald-400 hover:text-white text-xl">✕</button>
+      
+      <span class="text-xs font-mono text-[#00FF94] tracking-widest uppercase">STARTER PACK EDITION</span>
+      <h3 class="font-display font-black text-3xl text-white mt-1 mb-4">Order Sol-ui-Nun</h3>
+      
+      <div class="space-y-4 mb-6">
+        <div onclick="selectPack(6)" id="pack-6" class="p-4 rounded-xl border-2 border-[#00FF94] bg-[#00FF94]/10 cursor-pointer flex justify-between items-center">
+          <div>
+            <div class="font-bold text-white">6 Can Starter Pack</div>
+            <div class="text-xs text-emerald-300">Cold-Chain Cryo Shipping Included</div>
+          </div>
+          <div class="font-mono font-bold text-[#00FF94] text-lg">₩18,000</div>
+        </div>
+
+        <div onclick="selectPack(12)" id="pack-12" class="p-4 rounded-xl border border-emerald-800 bg-emerald-950/40 cursor-pointer flex justify-between items-center hover:border-emerald-500">
+          <div>
+            <div class="font-bold text-white">12 Can Focus Pack</div>
+            <div class="text-xs text-emerald-400">Save 15% + Free Cold Pouch</div>
+          </div>
+          <div class="font-mono font-bold text-white text-lg">₩30,600</div>
+        </div>
+      </div>
+
+      <button onclick="confirmOrder()" class="w-full py-4 rounded-full bg-[#00FF94] text-[#03140A] font-bold text-center hover:shadow-glow-pine transition-all">
+        Checkout Now — Free Cryo Express Delivery
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CANVAS SCROLLEYTELLER JAVASCRIPT ENGINE -->
+  <script>
+    const totalFrames = 250;
+    const images = [];
+    let imagesLoaded = 0;
+    
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    const scrollContainer = document.getElementById('scroll-container');
+
+    // Format frame index to 3 digits (e.g. 001, 045, 250)
+    function currentFrame(index) {
+      const num = String(index).padStart(3, '0');
+      // Try public/sequence path first, fallback if needed
+      return `./public/sequence/ezgif-frame-${num}.jpg`;
+    }
+
+    // Preload image sequence
+    function preloadImages() {
+      for (let i = 1; i <= totalFrames; i++) {
+        const img = new Image();
+        img.src = currentFrame(i);
+        img.onerror = () => {
+          // Fallback to relative sequence path if public/ sequence fails
+          img.src = `./sequence/ezgif-frame-${String(i).padStart(3, '0')}.jpg`;
+        };
+        img.onload = () => {
+          imagesLoaded++;
+          const percent = Math.floor((imagesLoaded / totalFrames) * 100);
+          document.getElementById('loader-bar').style.width = `${percent}%`;
+          document.getElementById('loader-text').innerText = `${percent}%`;
+
+          if (imagesLoaded === totalFrames || imagesLoaded > 200) {
+            hidePreloader();
+            renderFrame(1);
+          }
+        };
+        images[i - 1] = img;
+      }
+    }
+
+    function hidePreloader() {
+      const preloader = document.getElementById('preloader');
+      preloader.classList.add('opacity-0');
+      setTimeout(() => preloader.style.display = 'none', 700);
+    }
+
+    // Resize canvas crisply for Retina displays
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      renderFrame(getCurrentFrameIndex());
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // Draw single frame centered with aspect ratio cover/contain
+    function renderFrame(frameIndex) {
+      const index = Math.min(totalFrames - 1, Math.max(0, frameIndex - 1));
+      const img = images[index];
+      if (!img || !img.complete) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const cw = canvas.width;
+      const ch = canvas.height;
+
+      ctx.clearRect(0, 0, cw, ch);
+
+      // Calculate scale to preserve aspect ratio
+      const hRatio = cw / img.width;
+      const vRatio = ch / img.height;
+      const ratio = Math.min(hRatio, vRatio);
+
+      const centerShiftX = (cw - img.width * ratio) / 2;
+      const centerShiftY = (ch - img.height * ratio) / 2;
+
+      ctx.drawImage(img, 0, 0, img.width, img.height, centerShiftX, centerShiftY, img.width * ratio, img.height * ratio);
+
+      // Update HUD counter
+      document.getElementById('hud-frame').innerText = `${String(index + 1).padStart(3, '0')} / ${totalFrames}`;
+    }
+
+    // Calculate current frame index based on scroll position
+    function getCurrentFrameIndex() {
+      const rect = scrollContainer.getBoundingClientRect();
+      const scrollableHeight = rect.height - window.innerHeight;
+      const scrollTop = -rect.top;
+      
+      const scrollFraction = Math.max(0, Math.min(1, scrollTop / scrollableHeight));
+      const frameIndex = Math.min(totalFrames, Math.floor(scrollFraction * totalFrames) + 1);
+      
+      updateStoryBeats(scrollFraction);
+      return frameIndex;
+    }
+
+    // Storytelling overlays sync
+    function updateStoryBeats(progress) {
+      const b1 = document.getElementById('beat-1');
+      const b2 = document.getElementById('beat-2');
+      const b3 = document.getElementById('beat-3');
+      const b4 = document.getElementById('beat-4');
+      const b5 = document.getElementById('beat-5');
+
+      const setBeat = (el, active) => {
+        if (active) {
+          el.classList.remove('opacity-0', 'pointer-events-none');
+          el.classList.add('opacity-100', 'pointer-events-auto');
+        } else {
+          el.classList.remove('opacity-100', 'pointer-events-auto');
+          el.classList.add('opacity-0', 'pointer-events-none');
+        }
+      };
+
+      setBeat(b1, progress >= 0 && progress < 0.15);
+      setBeat(b2, progress >= 0.15 && progress < 0.40);
+      setBeat(b3, progress >= 0.40 && progress < 0.65);
+      setBeat(b4, progress >= 0.65 && progress < 0.85);
+      setBeat(b5, progress >= 0.85);
+    }
+
+    // Scroll listener with requestAnimationFrame
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          renderFrame(getCurrentFrameIndex());
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    // Modal Control
+    function openModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function selectPack(cans) {
+      const p6 = document.getElementById('pack-6');
+      const p12 = document.getElementById('pack-12');
+      if (cans === 6) {
+        p6.className = 'p-4 rounded-xl border-2 border-[#00FF94] bg-[#00FF94]/10 cursor-pointer flex justify-between items-center';
+        p12.className = 'p-4 rounded-xl border border-emerald-800 bg-emerald-950/40 cursor-pointer flex justify-between items-center hover:border-emerald-500';
+      } else {
+        p12.className = 'p-4 rounded-xl border-2 border-[#00FF94] bg-[#00FF94]/10 cursor-pointer flex justify-between items-center';
+        p6.className = 'p-4 rounded-xl border border-emerald-800 bg-emerald-950/40 cursor-pointer flex justify-between items-center hover:border-emerald-500';
+      }
+    }
+
+    function confirmOrder() {
+      alert('Order Confirmed! Your Sol-ui-Nun Cryo-Pack is being prepared for cold express dispatch.');
+      closeModal();
+    }
+
+    // Web Audio Forest Soundscape Generator
+    let audioCtx = null;
+    let isPlayingSound = false;
+
+    function toggleSoundscape() {
+      const btnText = document.getElementById('sound-text');
+      if (!isPlayingSound) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        playForestTone();
+        isPlayingSound = true;
+        btnText.innerText = 'SOUND: ON';
+        btnText.classList.add('text-[#00FF94]');
+      } else {
+        if (audioCtx) audioCtx.suspend();
+        isPlayingSound = false;
+        btnText.innerText = 'FOREST SOUND';
+        btnText.classList.remove('text-[#00FF94]');
+      }
+    }
+
+    function playForestTone() {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(432, audioCtx.currentTime); // Healing frequency
+      gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+    }
+
+    // Init
+    resizeCanvas();
+    preloadImages();
+  </script>
+</body>
+</html>

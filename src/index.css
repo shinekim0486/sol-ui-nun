@@ -1,0 +1,45 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  body {
+    @apply bg-[#03140A] text-white font-sans antialiased overflow-x-hidden selection:bg-[#00FF94] selection:text-[#03140A];
+  }
+}
+
+.glass-nav {
+  background: rgba(3, 20, 10, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 255, 148, 0.15);
+}
+
+.glass-card {
+  background: radial-gradient(120% 120% at 50% 0%, rgba(14, 68, 39, 0.4) 0%, rgba(3, 20, 10, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 255, 148, 0.2);
+}
+
+.text-glow-pine {
+  text-shadow: 0 0 20px rgba(0, 255, 148, 0.6);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 20px rgba(166, 240, 255, 0.6);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #03140A;
+}
+::-webkit-scrollbar-thumb {
+  background: #0A331D;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00FF94;
+}
